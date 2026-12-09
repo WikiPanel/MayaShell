@@ -14,6 +14,7 @@ import {
 import {
   PlainLink,
   SupportTrigger,
+  cx,
   type LinkComponent,
   type SupportControl,
 } from "./links.js";
@@ -26,6 +27,11 @@ export interface SiteHeaderProps {
   homeHref?: string | undefined;
   /** The main button: «خرید اشتراک» by default, «پنل کاربری» in the shop. */
   action?: HeaderAction | undefined;
+  /**
+   * A quieter button between support and the main button, such as the site's
+   * «پنل کاربری» (`panelAction`); none by default.
+   */
+  secondaryAction?: HeaderAction | null | undefined;
   support?: SupportControl | undefined;
   linkComponent?: LinkComponent | undefined;
 }
@@ -35,20 +41,23 @@ const actionIcons = { bag: ShoppingBagIcon, user: UserIcon };
 /**
  * The site's header. The menu shows from tablet width up; up to lg it is
  * compact and the support control gives way (the menu has «پشتیبانی»), and up
- * to xl that control shows only its icon. Phones get a menu button: a
- * <details>, so it works without JavaScript.
+ * to xl that control and the secondary button show only their icons. Phones
+ * get a menu button: a <details>, so it works without JavaScript; it holds
+ * support and the secondary button too.
  */
 export function SiteHeader({
   currentPath = "",
   nav = mainNav,
   homeHref = "/",
   action = shopAction,
+  secondaryAction = null,
   support = {},
   linkComponent: Link = PlainLink,
 }: SiteHeaderProps) {
   const isActive = (href: string) =>
     href === "/" ? currentPath === "/" : currentPath.startsWith(href);
   const ActionIcon = actionIcons[action.icon ?? "bag"];
+  const SecondaryIcon = actionIcons[secondaryAction?.icon ?? "bag"];
 
   return (
     <header className="sticky top-0 z-40 border-b border-shell-surface-border/80 bg-shell-page/85 backdrop-blur-xl">
@@ -84,11 +93,31 @@ export function SiteHeader({
             <HeadphonesIcon size={19} />
             <span className="lg:max-xl:sr-only">پشتیبانی آنلاین</span>
           </SupportTrigger>
+          {secondaryAction && (
+            <Link
+              href={secondaryAction.href}
+              className="hidden min-h-11 items-center justify-center gap-2 rounded-shell-2xl border border-shell-surface-border-strong bg-shell-surface px-3 text-[0.95rem] font-bold whitespace-nowrap text-shell-ink transition-colors duration-200 hover:border-shell-accent-border hover:bg-shell-accent-subtle sm:inline-flex md:max-lg:px-2.5 xl:px-4"
+            >
+              <SecondaryIcon size={18} />
+              <span className="max-xl:sr-only">{secondaryAction.label}</span>
+            </Link>
+          )}
+          {/* With a secondary button the tablet menu leaves no room for the
+              main button's icon; it shows again from lg. */}
           <Link
             href={action.href}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-shell-2xl bg-shell-accent px-4 max-[370px]:px-3 text-[0.95rem] font-bold whitespace-nowrap text-shell-on-accent shadow-shell-cta transition-colors duration-200 hover:bg-shell-accent-hover lg:px-5"
+            className={cx(
+              "inline-flex min-h-11 items-center justify-center gap-2 rounded-shell-2xl bg-shell-accent px-4 max-[370px]:px-3 text-[0.95rem] font-bold whitespace-nowrap text-shell-on-accent shadow-shell-cta transition-colors duration-200 hover:bg-shell-accent-hover lg:px-5",
+              secondaryAction ? "md:max-lg:px-3" : undefined,
+            )}
           >
-            <ActionIcon size={18} className="max-[370px]:hidden" />
+            <ActionIcon
+              size={18}
+              className={cx(
+                "max-[370px]:hidden",
+                secondaryAction ? "md:max-lg:hidden" : undefined,
+              )}
+            />
             {action.label}
           </Link>
 
@@ -120,7 +149,24 @@ export function SiteHeader({
                     </Link>
                   </li>
                 ))}
-                <li className="mt-1 border-t border-shell-surface-border pt-1 sm:hidden">
+                {secondaryAction && (
+                  <li className="mt-1 border-t border-shell-surface-border pt-1 sm:hidden">
+                    <Link
+                      href={secondaryAction.href}
+                      className="flex min-h-12 items-center gap-2 rounded-shell-2xl px-4 font-medium text-shell-accent hover:bg-shell-accent-subtle"
+                    >
+                      <SecondaryIcon size={19} />
+                      {secondaryAction.label}
+                    </Link>
+                  </li>
+                )}
+                <li
+                  className={
+                    secondaryAction
+                      ? "sm:hidden"
+                      : "mt-1 border-t border-shell-surface-border pt-1 sm:hidden"
+                  }
+                >
                   <SupportTrigger
                     support={support}
                     className="flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-shell-2xl px-4 font-medium text-shell-accent hover:bg-shell-accent-subtle"

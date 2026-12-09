@@ -19,12 +19,14 @@
   --color-shell-accent-strong: #4c22a8;
   --color-shell-accent-soft: #f1eaff;
   --color-shell-accent-subtle: #fbf8ff;
+  --color-shell-accent-border: #d9ccf7;
   --color-shell-accent-on-night: #b9a2ff;
   --color-shell-on-accent: #ffffff;
 
   --color-shell-page: #f7f5fc;
   --color-shell-surface: #ffffff;
   --color-shell-surface-border: #ece8f4;
+  --color-shell-surface-border-strong: #ddd6ea;
   --color-shell-ink: #160f2b;
   --color-shell-ink-secondary: #4b4560;
 

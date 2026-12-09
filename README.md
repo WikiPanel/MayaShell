@@ -18,11 +18,11 @@ time; the shop renders it in the browser.
 
 ## Install
 
-Every release is a tag (`v1.0.2`) with its `npm pack` file attached to the
+Every release is a tag (`v1.1.0`) with its `npm pack` file attached to the
 GitHub release. No token is needed:
 
 ```bash
-npm install https://github.com/WikiPanel/MayaShell/releases/download/v1.0.2/wikipanel-maya-shell-1.0.2.tgz
+npm install https://github.com/WikiPanel/MayaShell/releases/download/v1.1.0/wikipanel-maya-shell-1.1.0.tgz
 ```
 
 The lock file keeps the exact file and its hash. To update, install the next
@@ -49,10 +49,11 @@ font itself; the wordmark's position assumes it.
 
 ```astro
 ---
-import { SiteHeader, SiteFooter } from "@wikipanel/maya-shell";
+import { SiteHeader, SiteFooter, panelAction } from "@wikipanel/maya-shell";
 ---
 <SiteHeader
   currentPath={Astro.url.pathname}
+  secondaryAction={panelAction}
   support={{ href: "/support/", attributes: { "data-support-chat": "" } }}
 />
 <slot />
@@ -107,14 +108,15 @@ frame inside the Telegram Mini App is the shop's own choice.
 
 ### `SiteHeader`
 
-| Prop            | Default      | Meaning                                                                                   |
-| --------------- | ------------ | ----------------------------------------------------------------------------------------- |
-| `currentPath`   | `""`         | The page's full path; marks its menu item (`/` only on the home page).                    |
-| `nav`           | `mainNav`    | The menu items.                                                                           |
-| `homeHref`      | `"/"`        | Where the logo goes.                                                                      |
-| `action`        | `shopAction` | The main button, `{ label, href, icon: "bag" \| "user" }`. The shop passes `panelAction`. |
-| `support`       | `{}`         | `SupportControl`: how «پشتیبانی آنلاین» opens support.                                    |
-| `linkComponent` | `PlainLink`  | Draws every link; receives `LinkProps`.                                                   |
+| Prop              | Default      | Meaning                                                                                                                               |
+| ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `currentPath`     | `""`         | The page's full path; marks its menu item (`/` only on the home page).                                                                |
+| `nav`             | `mainNav`    | The menu items.                                                                                                                       |
+| `homeHref`        | `"/"`        | Where the logo goes.                                                                                                                  |
+| `action`          | `shopAction` | The main button, `{ label, href, icon: "bag" \| "user" }`. The shop passes `panelAction`.                                             |
+| `secondaryAction` | `null`       | A quieter button between support and the main button, in the phone menu too. The site passes `panelAction` (its icon alone up to xl). |
+| `support`         | `{}`         | `SupportControl`: how «پشتیبانی آنلاین» opens support.                                                                                |
+| `linkComponent`   | `PlainLink`  | Draws every link; receives `LinkProps`.                                                                                               |
 
 ### `SiteFooter`
 
@@ -152,8 +154,9 @@ frame inside the Telegram Mini App is the shop's own choice.
 ## Theme tokens
 
 `theme.css` defines `--color-shell-*` (accent, its hover, strong, soft,
-subtle and on-night shades, page, surface, surface border, ink, night and its
-raised and border shades, and the text on night), `--shadow-shell-raised`
+subtle, border and on-night shades, page, surface, surface border and its
+strong shade, ink, night and its raised and border shades, and the text on
+night), `--shadow-shell-raised`
 and `--shadow-shell-cta`, `--text-shell-sm`, `-base` and `-xl` with their
 line heights, and `--radius-shell-xl`, `-2xl` and `-3xl`, with the site's
 values. The markup uses no colour, text size or radius from Tailwind's own

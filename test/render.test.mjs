@@ -66,6 +66,29 @@ describe("SiteHeader", () => {
     assert.doesNotMatch(out, /خرید اشتراک/);
   });
 
+  it("has no secondary button unless given one", () => {
+    const out = html(SiteHeader);
+    assert.doesNotMatch(out, /پنل کاربری/);
+    // nothing changes for the main button either
+    assert.doesNotMatch(out, /md:max-lg:/);
+  });
+
+  it("puts the secondary button between support and the main button", () => {
+    const out = html(SiteHeader, { secondaryAction: panelAction });
+    // the bar and the phone menu
+    assert.equal(count(out, 'href="/shop/me"'), 2);
+    assert.equal(count(out, "پنل کاربری"), 2);
+    const support = out.indexOf("پشتیبانی آنلاین");
+    const panel = out.indexOf('href="/shop/me"');
+    const buy = out.indexOf('href="/shop/"');
+    assert.ok(support < panel && panel < buy, "support, panel, buy");
+    // its label is for screen readers up to xl, and on tablets the main
+    // button drops its icon to make room
+    assert.match(out, /<span class="max-xl:sr-only">پنل کاربری<\/span>/);
+    assert.match(out, /md:max-lg:px-3/);
+    assert.match(out, /md:max-lg:hidden/);
+  });
+
   it("links to support, with the page's data attributes", () => {
     const out = html(SiteHeader, {
       support: { href: "/support/", attributes: { "data-support-chat": "" } },

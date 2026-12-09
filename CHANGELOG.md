@@ -3,6 +3,17 @@
 Every release is a tag with its `npm pack` file attached to the GitHub
 release.
 
+## v1.1.0 — 2026-12-09
+
+- `SiteHeader` takes `secondaryAction`, a quieter button between «پشتیبانی
+  آنلاین» and the main button (its icon alone up to xl) that the phone menu
+  lists above «پشتیبانی آنلاین». With it, the main button drops its icon from
+  md to lg so the tablet menu still fits at 768 px. The site passes
+  `panelAction`, so the shop's «پنل کاربری» is one click from every page
+  (P1.10). Without it nothing changes.
+- `theme.css` adds `--color-shell-surface-border-strong` and
+  `--color-shell-accent-border`, the borders of the site's secondary buttons.
+
 ## v1.0.4 — 2026-11-02
 
 - Maya began in ۱۳۹۱, not ۱۳۹۰ (the owner corrected it): `foundedYear` is
