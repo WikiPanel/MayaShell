@@ -5,12 +5,13 @@ release.
 
 ## v1.1.0 — 2026-12-09
 
-- `SiteHeader` takes `secondaryAction`, a quieter button between «پشتیبانی
-  آنلاین» and the main button (its icon alone up to xl) that the phone menu
-  lists above «پشتیبانی آنلاین». With it, the main button drops its icon from
-  md to lg so the tablet menu still fits at 768 px. The site passes
-  `panelAction`, so the shop's «پنل کاربری» is one click from every page
-  (P1.10). Without it nothing changes.
+- `SiteHeader` takes `secondaryAction`, a quieter button before the main one
+  that the phone menu lists too, and `support: null`, which leaves «پشتیبانی
+  آنلاین» out of the header (the menu has «پشتیبانی»). The site uses both:
+  «پنل کاربری» (`panelAction`) stands where «پشتیبانی آنلاین» was, with its
+  label except on tablets (md to lg), where the main button also drops its
+  icon so the menu still fits at 768 px. Next to support, the secondary button
+  shows only its icon below xl. Without these props nothing changes (P1.10).
 - `theme.css` adds `--color-shell-surface-border-strong` and
   `--color-shell-accent-border`, the borders of the site's secondary buttons.
 

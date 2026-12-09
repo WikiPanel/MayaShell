@@ -28,11 +28,15 @@ export interface SiteHeaderProps {
   /** The main button: «خرید اشتراک» by default, «پنل کاربری» in the shop. */
   action?: HeaderAction | undefined;
   /**
-   * A quieter button between support and the main button, such as the site's
-   * «پنل کاربری» (`panelAction`); none by default.
+   * A quieter button before the main one, such as the site's «پنل کاربری»
+   * (`panelAction`); none by default.
    */
   secondaryAction?: HeaderAction | null | undefined;
-  support?: SupportControl | undefined;
+  /**
+   * How «پشتیبانی آنلاین» opens support; `null` leaves it out of the header
+   * (the menu still has «پشتیبانی»).
+   */
+  support?: SupportControl | null | undefined;
   linkComponent?: LinkComponent | undefined;
 }
 
@@ -41,9 +45,10 @@ const actionIcons = { bag: ShoppingBagIcon, user: UserIcon };
 /**
  * The site's header. The menu shows from tablet width up; up to lg it is
  * compact and the support control gives way (the menu has «پشتیبانی»), and up
- * to xl that control and the secondary button show only their icons. Phones
- * get a menu button: a <details>, so it works without JavaScript; it holds
- * support and the secondary button too.
+ * to xl that control shows only its icon. The secondary button shows only its
+ * icon on tablets, and below xl too when support is shown. Phones get a menu
+ * button: a <details>, so it works without JavaScript; it holds the secondary
+ * button and support too.
  */
 export function SiteHeader({
   currentPath = "",
@@ -86,20 +91,29 @@ export function SiteHeader({
         </nav>
 
         <div className="ms-auto flex items-center gap-2">
-          <SupportTrigger
-            support={support}
-            className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-shell-xl px-3 font-medium whitespace-nowrap text-shell-ink-secondary hover:text-shell-accent sm:inline-flex md:hidden lg:inline-flex"
-          >
-            <HeadphonesIcon size={19} />
-            <span className="lg:max-xl:sr-only">پشتیبانی آنلاین</span>
-          </SupportTrigger>
+          {support && (
+            <SupportTrigger
+              support={support}
+              className="hidden min-h-11 cursor-pointer items-center gap-2 rounded-shell-xl px-3 font-medium whitespace-nowrap text-shell-ink-secondary hover:text-shell-accent sm:inline-flex md:hidden lg:inline-flex"
+            >
+              <HeadphonesIcon size={19} />
+              <span className="lg:max-xl:sr-only">پشتیبانی آنلاین</span>
+            </SupportTrigger>
+          )}
           {secondaryAction && (
             <Link
               href={secondaryAction.href}
-              className="hidden min-h-11 items-center justify-center gap-2 rounded-shell-2xl border border-shell-surface-border-strong bg-shell-surface px-3 text-[0.95rem] font-bold whitespace-nowrap text-shell-ink transition-colors duration-200 hover:border-shell-accent-border hover:bg-shell-accent-subtle sm:inline-flex md:max-lg:px-2.5 xl:px-4"
+              className={cx(
+                "hidden min-h-11 items-center justify-center gap-2 rounded-shell-2xl border border-shell-surface-border-strong bg-shell-surface text-[0.95rem] font-bold whitespace-nowrap text-shell-ink transition-colors duration-200 hover:border-shell-accent-border hover:bg-shell-accent-subtle sm:inline-flex md:max-lg:px-2.5",
+                support ? "px-3 xl:px-4" : "px-4",
+              )}
             >
               <SecondaryIcon size={18} />
-              <span className="max-xl:sr-only">{secondaryAction.label}</span>
+              <span
+                className={support ? "max-xl:sr-only" : "md:max-lg:sr-only"}
+              >
+                {secondaryAction.label}
+              </span>
             </Link>
           )}
           {/* With a secondary button the tablet menu leaves no room for the
@@ -160,21 +174,23 @@ export function SiteHeader({
                     </Link>
                   </li>
                 )}
-                <li
-                  className={
-                    secondaryAction
-                      ? "sm:hidden"
-                      : "mt-1 border-t border-shell-surface-border pt-1 sm:hidden"
-                  }
-                >
-                  <SupportTrigger
-                    support={support}
-                    className="flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-shell-2xl px-4 font-medium text-shell-accent hover:bg-shell-accent-subtle"
+                {support && (
+                  <li
+                    className={
+                      secondaryAction
+                        ? "sm:hidden"
+                        : "mt-1 border-t border-shell-surface-border pt-1 sm:hidden"
+                    }
                   >
-                    <HeadphonesIcon size={19} />
-                    پشتیبانی آنلاین
-                  </SupportTrigger>
-                </li>
+                    <SupportTrigger
+                      support={support}
+                      className="flex min-h-12 w-full cursor-pointer items-center gap-2 rounded-shell-2xl px-4 font-medium text-shell-accent hover:bg-shell-accent-subtle"
+                    >
+                      <HeadphonesIcon size={19} />
+                      پشتیبانی آنلاین
+                    </SupportTrigger>
+                  </li>
+                )}
               </ul>
             </nav>
           </details>

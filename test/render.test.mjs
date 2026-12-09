@@ -89,6 +89,28 @@ describe("SiteHeader", () => {
     assert.match(out, /md:max-lg:hidden/);
   });
 
+  it("leaves support out when asked", () => {
+    const out = html(SiteHeader, { support: null });
+    assert.doesNotMatch(out, /پشتیبانی آنلاین/);
+    assert.doesNotMatch(out, /href="\/support\/" class="hidden/);
+    // the menu's «پشتیبانی» stays
+    assert.equal(count(out, 'href="/support/"'), 2);
+  });
+
+  it("shows the secondary button's label in place of support", () => {
+    const out = html(SiteHeader, {
+      support: null,
+      secondaryAction: panelAction,
+    });
+    // only tablets, with the whole menu in the bar, show its icon alone
+    assert.match(out, /<span class="md:max-lg:sr-only">پنل کاربری<\/span>/);
+    // the phone menu: a divider above it, nothing after it
+    assert.match(
+      out,
+      /<li class="mt-1 border-t[^"]*sm:hidden"><a href="\/shop\/me"[^>]*>.*پنل کاربری<\/a><\/li><\/ul>/,
+    );
+  });
+
   it("links to support, with the page's data attributes", () => {
     const out = html(SiteHeader, {
       support: { href: "/support/", attributes: { "data-support-chat": "" } },

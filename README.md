@@ -54,7 +54,7 @@ import { SiteHeader, SiteFooter, panelAction } from "@wikipanel/maya-shell";
 <SiteHeader
   currentPath={Astro.url.pathname}
   secondaryAction={panelAction}
-  support={{ href: "/support/", attributes: { "data-support-chat": "" } }}
+  support={null}
 />
 <slot />
 <SiteFooter support={{ href: "/support/" }} />
@@ -108,15 +108,15 @@ frame inside the Telegram Mini App is the shop's own choice.
 
 ### `SiteHeader`
 
-| Prop              | Default      | Meaning                                                                                                                               |
-| ----------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `currentPath`     | `""`         | The page's full path; marks its menu item (`/` only on the home page).                                                                |
-| `nav`             | `mainNav`    | The menu items.                                                                                                                       |
-| `homeHref`        | `"/"`        | Where the logo goes.                                                                                                                  |
-| `action`          | `shopAction` | The main button, `{ label, href, icon: "bag" \| "user" }`. The shop passes `panelAction`.                                             |
-| `secondaryAction` | `null`       | A quieter button between support and the main button, in the phone menu too. The site passes `panelAction` (its icon alone up to xl). |
-| `support`         | `{}`         | `SupportControl`: how «پشتیبانی آنلاین» opens support.                                                                                |
-| `linkComponent`   | `PlainLink`  | Draws every link; receives `LinkProps`.                                                                                               |
+| Prop              | Default      | Meaning                                                                                                                                              |
+| ----------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `currentPath`     | `""`         | The page's full path; marks its menu item (`/` only on the home page).                                                                               |
+| `nav`             | `mainNav`    | The menu items.                                                                                                                                      |
+| `homeHref`        | `"/"`        | Where the logo goes.                                                                                                                                 |
+| `action`          | `shopAction` | The main button, `{ label, href, icon: "bag" \| "user" }`. The shop passes `panelAction`.                                                            |
+| `secondaryAction` | `null`       | A quieter button before the main one, in the phone menu too; its icon alone on tablets, and below xl next to support. The site passes `panelAction`. |
+| `support`         | `{}`         | `SupportControl`: how «پشتیبانی آنلاین» opens support; `null` leaves it out (the site does).                                                         |
+| `linkComponent`   | `PlainLink`  | Draws every link; receives `LinkProps`.                                                                                                              |
 
 ### `SiteFooter`
 

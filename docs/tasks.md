@@ -17,7 +17,7 @@ work as its task P2.06.
 | P1.07 | Logo in line with the menu                   | done    | 2026-11-02 |
 | P1.08 | Maya's years in the footer                   | done    | 2026-11-02 |
 | P1.09 | Maya began in 1391                           | done    | 2026-11-02 |
-| P1.10 | «پنل کاربری» beside the main button          | done    | 2026-12-09 |
+| P1.10 | «پنل کاربری» in the header                   | done    | 2026-12-09 |
 
 ## Phase 1 — First release
 
@@ -87,17 +87,21 @@ work as its task P2.06.
   v1.0.3 was released with ۱۳۹۰. `foundedYear` is «۱۳۹۱», so the footer reads
   «© ۱۳۹۱–۱۴۰۵ مایا وی‌پی‌ان. همه حقوق محفوظ است.». Released as v1.0.4.
 
-### P1.10 «پنل کاربری» beside the main button
+### P1.10 «پنل کاربری» in the header
 
 - The owner asked for the shop's user panel to be reachable from the site's
-  home page, at the top left beside «پشتیبانی آنلاین» (2026-12-09); until
-  then a customer had to open the shop first. `SiteHeader` takes
-  `secondaryAction`, drawn between support and the main button in the look of
-  the site's secondary buttons (white, a `#ddd6ea` border), with only its icon
-  up to xl, and listed in the phone menu above «پشتیبانی آنلاین»: below 640 px
-  the bar has no room for it.
+  home page, at the top left by «پشتیبانی آنلاین» (2026-12-09); until then a
+  customer had to open the shop first. Then the owner had «پشتیبانی آنلاین»
+  taken out of the header: the menu has «پشتیبانی», and the site's chat
+  button is on every page.
+- `SiteHeader` takes `secondaryAction`, a button before the main one in the
+  look of the site's secondary buttons (white, a `#ddd6ea` border) that the
+  phone menu lists too (below 640 px the bar has no room for it), and
+  `support: null`, which leaves the support control out of the bar and the
+  phone menu. Next to support the secondary button shows only its icon below
+  xl; without support, only on tablets (md to lg).
 - With a secondary button the main button drops its icon from md to lg and
-  both use less padding there. Measured on MayaSite: at 768 px with a 15 px
-  scrollbar the bar was 29 px too wide with both icons and now has 8.6 px to
-  spare (23.6 px without a scrollbar); 55 px at 640, 58 px at 1024 and 52 px
-  from 1280 px up. Phones are unchanged. Released as v1.1.0.
+  both use less padding there. Measured on MayaSite with `support: null`:
+  8.6 px to spare at 768 px with a 15 px scrollbar (the bar was 29 px too
+  wide with both icons), 131 px at 640, 31 px at 1024 and 206 px from 1280 px
+  up; phones are unchanged. Released as v1.1.0.
