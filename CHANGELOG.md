@@ -3,6 +3,11 @@
 Every release is a tag with its `npm pack` file attached to the GitHub
 release.
 
+## v1.1.1 — 2026-12-31
+
+- Maya began in ۱۳۹۰, not ۱۳۹۱ (the owner): `foundedYear` is «۱۳۹۰» and the
+  footer reads «© ۱۳۹۰–۱۴۰۵ مایا وی‌پی‌ان» (P1.11).
+
 ## v1.1.0 — 2026-12-09
 
 - `SiteHeader` takes `secondaryAction`, a quieter button before the main one

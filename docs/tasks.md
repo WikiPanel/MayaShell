@@ -18,6 +18,7 @@ work as its task P2.06.
 | P1.08 | Maya's years in the footer                   | done    | 2026-11-02 |
 | P1.09 | Maya began in 1391                           | done    | 2026-11-02 |
 | P1.10 | «پنل کاربری» in the header                   | done    | 2026-12-09 |
+| P1.11 | Maya began in 1390                           | done    | 2026-12-31 |
 
 ## Phase 1 — First release
 
@@ -105,3 +106,10 @@ work as its task P2.06.
   8.6 px to spare at 768 px with a 15 px scrollbar (the bar was 29 px too
   wide with both icons), 131 px at 640, 31 px at 1024 and 206 px from 1280 px
   up; phones are unchanged. Released as v1.1.0.
+
+### P1.11 Maya began in 1390
+
+- The owner asked for ۱۳۹۰ as Maya's first year instead of ۱۳۹۱ (2026-12-31;
+  P1.09 had made it ۱۳۹۱). `foundedYear` is «۱۳۹۰», so the footer reads
+  «© ۱۳۹۰–۱۴۰۵ مایا وی‌پی‌ان. همه حقوق محفوظ است.». Nothing else changes.
+  Released as v1.1.1.
